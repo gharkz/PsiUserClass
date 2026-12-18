@@ -138,7 +138,7 @@ namespace PsionClass
             if (AexBlast.Available)
             {
                 int at = rows.FindIndex(r => r.Heading && r.Label == UiText.Pick("Training dummy practice", "訓練人形での練習", "训练假人练习"));
-                rows.Insert(at < 0 ? rows.Count : at, new Row { Label = UiText.Pick("AutoExplore Extended: blast walls while holding one (Mining mode)", "AutoExplore Extended: 持っている間は壁を爆破(採掘モード)", "AutoExplore Extended: 手持时爆破墙壁(采矿模式)"), Checked = AexBlast.On(pc),
+                rows.Insert(at < 0 ? rows.Count : at, new Row { Label = UiText.Pick("AutoExplore Extended: blast walls while holding Psi-Blast or Psi-Flare (Mining mode)", "AutoExplore Extended: サイブラストかサイフレアを持っている間は壁を爆破(採掘モード)", "AutoExplore Extended: 手持灵能爆破或灵能耀爆时爆破墙壁(采矿模式)"), Checked = AexBlast.On(pc),
                     Click = r => { AexBlast.Set(pc, !AexBlast.On(pc)); r.Checked = AexBlast.On(pc); if (r.Mark) r.Mark.gameObject.SetActive(r.Checked.Value); } });
             }
             var kinds = (PsionCombat.Bystander[])Enum.GetValues(typeof(PsionCombat.Bystander));
