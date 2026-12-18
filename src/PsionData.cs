@@ -12,16 +12,17 @@ namespace PsionClass
         internal const int Psicraft = 79400, FeatPsion = 79401, FeatNecropathy = 79402;
         internal const int KineticArrow = 79410, KineticBolt = 79411, KineticBall = 79412, KineticFunnel = 79413;
         internal const int NecropathyEnchant = 79403, PsiShield = 79404, PsiTeleport = 79405, PsiEdge = 79406, PsiHurl = 79407, FeatTkControl = 79408, PsiStrike = 79409;
+        internal const int PsiBlast = 79414, PsiFlare = 79415;
         internal static readonly int[] KineticIds = { KineticArrow, KineticBolt, KineticBall, KineticFunnel };
         internal const int Telekinesis = 8215;
         internal const int PsiArrow = 50504, PsiBolt = 50304, PsiBall = 50104, PsiFunnel = 50604; // vanilla *_Mind rows
-        internal static readonly int[] OwnElementIds = { Psicraft, FeatPsion, FeatNecropathy, KineticArrow, KineticBolt, KineticBall, KineticFunnel, PsiShield, NecropathyEnchant, PsiTeleport, PsiEdge, PsiHurl, FeatTkControl, PsiStrike };
+        internal static readonly int[] OwnElementIds = { Psicraft, FeatPsion, FeatNecropathy, KineticArrow, KineticBolt, KineticBall, KineticFunnel, PsiShield, NecropathyEnchant, PsiTeleport, PsiEdge, PsiHurl, FeatTkControl, PsiStrike, PsiBlast, PsiFlare };
 
         // Psicraft (base) level -> power. Irregular on purpose; Necropathy gating lives in the feat's req.
         internal static readonly (int lv, int id)[] Unlocks =
         {
             (1, Telekinesis), (5, PsiArrow), (5, PsiHurl), (10, PsiBolt), (15, PsiStrike), (15, KineticArrow), (20, KineticBolt), (25, PsiShield),
-            (35, PsiBall), (45, PsiFunnel), (45, KineticBall), (50, PsiTeleport), (55, KineticFunnel),
+            (35, PsiBall), (45, PsiFunnel), (45, KineticBall), (50, PsiTeleport), (55, KineticFunnel), (70, PsiBlast), (100, PsiFlare),
         };
         // Kinetic clone -> vanilla Impact row it copies (and absorbs on unlock).
         internal static readonly Dictionary<int, string> KineticSource = new Dictionary<int, string>
@@ -59,6 +60,8 @@ namespace PsionClass
                 AddElement(MakePsiHurl(E));
                 AddElement(MakeTkControl(E));
                 AddElement(MakePsiStrike(E));
+                AddElement(MakePsiBlast(E, false));
+                AddElement(MakePsiBlast(E, true));
             }
             if (!EClass.sources.tactics.map.ContainsKey(JobId)) AddTactics();
             if (!EClass.sources.jobs.map.ContainsKey(JobId)) AddJob();
@@ -227,6 +230,30 @@ namespace PsionClass
                 "対象に近接攻撃を行う,最大8マスまで届く(視線が必要),通常攻撃と同じく装備中の武器か格闘を使う,サイクラフトや能力レベルで威力は上がらない",
                 "对目标发动近战攻击,最远8格(需要视线),与普通攻击一样使用已装备的武器或格斗,灵能术与能力等级不增加威力");
             r.type = "ActPsiStrike";
+            r.aliasParent = "CHA";
+            r.geneSlot = -1;
+            r.chance = 0;
+            return r;
+        }
+
+        static SourceElement.Row MakePsiBlast(SourceElement E, bool mega)
+        {
+            var r = Clone(E.alias["flare_Impact"]);
+            r.id = mega ? PsiFlare : PsiBlast; r.alias = mega ? "SpPsiFlare" : "SpPsiBlast";
+            if (mega) SetText(r, "name", "Psi-Flare", "サイフレア", "灵能耀爆");
+            else SetText(r, "name", "Psi-Blast", "サイブラスト", "灵能爆破");
+            string rad = mega ? "3" : "2";
+            SetText(r, "detail",
+                "A " + (mega ? "mega flam" : "flam") + " made of pure will: the same Impact explosion, radius " + rad + ", that also breaks objects and walls. Its hardness is this ability's level + 10 instead of a stone's.",
+                "意志だけで作る" + (mega ? "メガフラム" : "フラム") + "。同じ衝撃の爆発(半径" + rad + ")で、物や壁も壊す。硬さは石の代わりにこの能力のレベル+10。",
+                "纯以意志造出的" + (mega ? "超级弗拉姆" : "弗拉姆") + ":同样的冲击爆炸(半径" + rad + "),也会破坏物件与墙壁。硬度为该能力等级+10,而非石头的硬度。");
+            SetText(r, "textExtra",
+                "Invoke a #calc #ele explosion at the target tile (radius " + rad + "),The same blast as a " + (mega ? "mega flam" : "flam") + "; weaker farther from the center,Hardness = level + 10: more damage and breaks harder walls,Breaks objects and walls up to its hardness; trains Mining",
+                "目標地点に#calcの#eleの爆発を招来する(半径" + rad + ")," + (mega ? "メガフラム" : "フラム") + "と同じ爆発。中心から離れるほど弱まる,硬さ=レベル+10: ダメージと壊せる壁が増える,硬さ以下の物や壁を壊す(採掘の経験になる)",
+                "在目标格招来#calc的#ele爆炸(半径" + rad + "),与" + (mega ? "超级弗拉姆" : "弗拉姆") + "相同的爆炸。离中心越远越弱,硬度=等级+10:伤害更高并能破坏更硬的墙,破坏硬度不超过它的物件与墙壁(获得采掘经验)");
+            r.idMold = 0; // else the name is built from the flare mold ("impact flare")
+            r.type = mega ? "ActPsiFlare" : "ActPsiBlast";
+            r.cost = new[] { mega ? 30 : 15 }; // natural cost (casting difficulty and XP); the setting changes what you pay
             r.aliasParent = "CHA";
             r.geneSlot = -1;
             r.chance = 0;

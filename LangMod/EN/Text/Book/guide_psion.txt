@@ -73,6 +73,24 @@ Weapon traits work as if you stood on the square just before the target: a weapo
 
 {p}
 
+<b>Blast and Flare</b>
+
+Psi-Blast detonates raw force where you aim, the same burst as a thrown flam: everyone in a 3x3 square is struck, you included if you stand in it. Psi-Flare is the same blast in a 5x5 square, like mega flam. It shares Psi-Blast's level.
+
+Both break the walls, rocks and objects in the blast up to a hardness of the power's level + 10 ({PSION_BLAST_HARD} for you now), and you gain mining experience for each, as if you had mined it by hand. You may aim at a wall face or a rock in sight. {PSION_BLAST_COST}
+
+{p}
+
+<b>Blast and Flare: use</b>
+
+Auto-combat leaves both alone unless you tick their AutoCombat checkboxes in the Psion settings, since they tear up the ground around your foes.
+
+On a training dummy they break the walls and objects around it, never the dummy.
+
+{PSION_BLAST_AEX}
+
+{p}
+
 <b>The dead remember</b>
 
 Never reach into the mind of the dead. Whatever harm your mind would deal them lashes back into you.

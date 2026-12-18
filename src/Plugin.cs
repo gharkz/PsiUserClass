@@ -7,7 +7,7 @@ namespace PsionClass
     [BepInPlugin(Id, "Psion", Version)]
     public sealed class Plugin : BaseUnityPlugin
     {
-        public const string Id = "gharkz.elin.psion", Version = "0.2.10";
+        public const string Id = "gharkz.elin.psion", Version = "0.2.11";
         internal static Plugin Instance;
         Harmony harmony;
         bool failed;
@@ -24,7 +24,7 @@ namespace PsionClass
             Support.BugReport.Init("PSI User Class", Id, Version, Id);
             TryRegister();
         }
-        void Update() { if (!failed && !PsionData.Registered) TryRegister(); }
+        void Update() { if (!failed && !PsionData.Registered) TryRegister(); if (PsionData.Registered) AexBlast.TryRegister(); }
 
         internal bool TryRegister()
         {

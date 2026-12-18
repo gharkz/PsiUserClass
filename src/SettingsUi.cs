@@ -105,6 +105,15 @@ namespace PsionClass
                     "碰撞伤害为骰值×(50%+每飞行一格25%):4格=150%,8格=250%,20格=550%。") },
                 new Row { Heading = true, Label = UiText.Pick("Psi-Strike", "サイストライク", "灵能打击") },
                 new Row { Label = UiText.Pick("Fixed mana cost", "固定マナ消費", "固定魔力消耗"), Value = PsionCombat.StrikeCost(pc) + " MP", Click = EditStrikeCost },
+                new Row { Heading = true, Label = UiText.Pick("Psi-Blast and Psi-Flare", "サイブラストとサイフレア", "灵能爆破与灵能耀爆") },
+                new Row { Label = EClass.sources.elements.map[PsionData.PsiBlast].GetName().ToTitleCase() + UiText.Pick(": mana cost", ": マナ消費", ": 魔力消耗"), Value = PsionCombat.BlastCost(pc, PsionData.PsiBlast) + " MP", Click = r => EditBlastCost(r, PsionData.PsiBlast) },
+                new Row { Label = EClass.sources.elements.map[PsionData.PsiFlare].GetName().ToTitleCase() + UiText.Pick(": mana cost", ": マナ消費", ": 魔力消耗"), Value = PsionCombat.BlastCost(pc, PsionData.PsiFlare) + " MP", Click = r => EditBlastCost(r, PsionData.PsiFlare) },
+                new Row { Heading = true, Label = UiText.Pick("Training dummy practice", "訓練人形での練習", "训练假人练习") },
+                new Row { Label = UiText.Pick("Out of mana: meditate back to full, then keep practicing", "マナ切れ: 全快まで瞑想して練習を続ける", "魔力耗尽: 冥想至全满后继续练习"), Checked = PracticeConfig.Meditate(pc),
+                    Click = r => { PracticeConfig.SetMeditate(pc, !PracticeConfig.Meditate(pc)); r.Checked = PracticeConfig.Meditate(pc); if (r.Mark) r.Mark.gameObject.SetActive(r.Checked.Value); } },
+                new Row { Note = true, Info = true, Label = UiText.Pick("Hold a power and right-click a training dummy to practice it (every power but Psi-Teleport; Psi-Shield lands on you). Psi-Blast and Psi-Flare don't hurt the dummy, but break walls and objects around it.",
+                    "能力を持って訓練人形を右クリックすると練習します(サイテレポート以外の全能力。サイシールドは自分にかかります)。サイブラストとサイフレアは人形を壊しませんが、周りの壁や物は壊します。",
+                    "手持能力右键点击训练假人即可练习(除灵能传送外的所有能力;灵能护盾作用于自己)。灵能爆破与灵能耀爆不会损坏假人,但会破坏周围的墙壁与物件。") },
                 new Row { Heading = true, Label = UiText.Pick("Feat point cost per rank", "ランクごとのフィートポイント消費", "每级专长点数消耗") },
                 new Row { Label = FeatName(PsionData.FeatNecropathy), Value = FeatCostText(pc, PsionData.FeatNecropathy), Click = r => EditFeatCosts(r, PsionData.FeatNecropathy) },
                 new Row { Label = FeatName(PsionData.FeatTkControl), Value = FeatCostText(pc, PsionData.FeatTkControl), Click = r => EditFeatCosts(r, PsionData.FeatTkControl) },
@@ -125,6 +134,13 @@ namespace PsionClass
                     Click = r => { PsionCombat.SetKeepClose(pc, !PsionCombat.KeepClose(pc)); r.Checked = PsionCombat.KeepClose(pc); if (r.Mark) r.Mark.gameObject.SetActive(r.Checked.Value); } },
                 new Row { Group = 2, NeedsAuto = true, Label = UiText.Pick("Don't use if its path holds:", "経路に次がいれば使わない:", "路径上有以下对象时不使用:") },
             });
+            // AutoExplore Extended installed: its blast mining can use Psi-Blast and Psi-Flare (under their mana costs).
+            if (AexBlast.Available)
+            {
+                int at = rows.FindIndex(r => r.Heading && r.Label == UiText.Pick("Training dummy practice", "訓練人形での練習", "训练假人练习"));
+                rows.Insert(at < 0 ? rows.Count : at, new Row { Label = UiText.Pick("AutoExplore Extended: blast walls while holding one (Mining mode)", "AutoExplore Extended: 持っている間は壁を爆破(採掘モード)", "AutoExplore Extended: 手持时爆破墙壁(采矿模式)"), Checked = AexBlast.On(pc),
+                    Click = r => { AexBlast.Set(pc, !AexBlast.On(pc)); r.Checked = AexBlast.On(pc); if (r.Mark) r.Mark.gameObject.SetActive(r.Checked.Value); } });
+            }
             var kinds = (PsionCombat.Bystander[])Enum.GetValues(typeof(PsionCombat.Bystander));
             for (int i = 0; i < kinds.Length; i++)
             {
@@ -420,6 +436,23 @@ namespace PsionClass
                     }
                     PsionCombat.SetStrikeCost(pc, (int)Math.Truncate(v));
                     SetValue(row, PsionCombat.StrikeCost(pc) + " MP");
+                }, Dialog.InputType.Default);
+        }
+
+        static void EditBlastCost(Row row, int id)
+        {
+            var pc = EClass.pc; string name = EClass.sources.elements.map[id].GetName().ToTitleCase();
+            Modals.Input(name + UiText.Pick(" mana cost (whole number 0-999)", "のマナ消費(0～999の整数)", "魔力消耗(0-999的整数)"),
+                PsionCombat.BlastCost(pc, id).ToString(), (cancel, text) =>
+                {
+                    if (cancel) return;
+                    if (!ParseCost(text, out double v))
+                    {
+                        Msg.Say(UiText.Pick("Not a valid cost (a whole number 0 to 999). Kept ", "無効な値です(0～999の整数)。", "数值无效(0至999的整数)。保留") + PsionCombat.BlastCost(pc, id) + " MP" + UiText.Pick(".", "のままです。", "。"));
+                        return;
+                    }
+                    PsionCombat.SetBlastCost(pc, id, (int)Math.Truncate(v));
+                    SetValue(row, PsionCombat.BlastCost(pc, id) + " MP");
                 }, Dialog.InputType.Default);
         }
 

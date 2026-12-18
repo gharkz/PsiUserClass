@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.11
+
+PSI User Class 0.2.11
+New powers: Psi-Blast and Psi-Flare, a flam or mega flam blast from your mind (3x3 / 5x5). They break walls, rocks and objects up to the power's level + 10 and give mining experience for each. Psi-Flare shares Psi-Blast's level. Fixed mana cost 15 / 30, adjustable in the Psion settings. Auto-combat leaves them alone unless you tick their AutoCombat checkboxes. The primer has two new pages on them.
+Blast mining (optional): with Yuof's AutoExplore and AutoExplore Extended installed, hold either power in Mining or Combined mode and AutoExplore blasts walls for you, resting when mana runs short. A Psion setting switches it off.
+Training dummy: every power but Psi-Teleport can now be practiced on it (Psi-Shield lands on you). Out of mana, you meditate back to full and keep practicing (setting, on by default).
+Fixed: Telekinesis, Psi-Hurl and Psi-Strike now aim at the auto-combat target even when another mod's job runs the fight (such as AutoExplore).
+
+日本語
+新しい能力: サイブラストとサイフレア。精神から放つフラム・メガフラムの爆発(3x3 / 5x5)。能力のレベル+10の硬さまで壁・岩・物を壊し、ひとつごとに採掘経験を得ます。サイフレアはサイブラストとレベルを共有します。マナ消費は固定15 / 30(サイオン設定で変更可)。自動戦闘のチェックを入れない限り、自動戦闘では使いません。入門書に2ページ追加しました。
+爆破採掘(任意): YuofさんのAutoExploreとAutoExplore Extendedがあれば、採掘モードか複合モードでどちらかを持つとAutoExploreが壁を爆破し、マナが足りなくなると休みます。サイオン設定でオフにできます。
+訓練人形: サイテレポート以外の全能力で練習できるようになりました(サイシールドは自分にかかります)。マナが切れると全快まで瞑想して練習を続けます(設定、初期値オン)。
+修正: 他のModの作業(AutoExploreなど)が戦闘を行っているときも、テレキネシス・サイハール・サイストライクが自動戦闘の対象を狙うようになりました。
+
+简体中文
+新能力: 灵能爆破与灵能耀爆,以精神引爆的弗拉姆/超级弗拉姆爆炸(3x3 / 5x5)。破坏硬度不超过能力等级+10的墙壁、岩石与物件,每破坏一个获得采矿经验。灵能耀爆与灵能爆破共享等级。固定魔力消耗15 / 30(可在灵能者设置中调整)。除非勾选其自动战斗复选框,自动战斗不会使用它们。入门书新增两页说明。
+爆破采矿(可选): 装有Yuof的AutoExplore与AutoExplore Extended时,在采矿或综合模式下手持其一,AutoExplore会替你爆破墙壁,魔力不足时休息。可在灵能者设置中关闭。
+训练假人: 除灵能传送外的所有能力都可对其练习(灵能护盾作用于自己)。魔力耗尽时会冥想至全满后继续练习(设置,默认开启)。
+修复: 即使由其他模组的任务(如AutoExplore)进行战斗,念动术、灵能投掷与灵能打击也会瞄准自动战斗的目标。
+
+
 ## 0.2.10
 
 PSI User Class 0.2.10

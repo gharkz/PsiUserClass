@@ -8,6 +8,12 @@ namespace PsionClass
 {
     internal static class PsionCombat
     {
+        // Auto-combat anywhere in the AI chain: another mod's job (an auto-explore job, say) may run it as a child.
+        internal static GoalCombat InCombat(Chara c)
+        {
+            for (AIAct a = c?.ai; a != null; a = a.child) if (a is GoalCombat g) return g;
+            return null;
+        }
         const int KeyTkMode = 794001; // Chara int map key
         internal enum TkMode { Off = 0, PullOnly = 1, PushOnly = 2, Both = 3 }
         internal static TkMode Tk { get => (TkMode)EClass.pc.GetInt(KeyTkMode); set => EClass.pc.SetInt(KeyTkMode, (int)value); }
@@ -139,6 +145,13 @@ namespace PsionClass
         const string KeyStrikeCost = "psion_strike_cost"; // Psi-Strike fixed mana cost, default 12
         internal static int StrikeCost(Chara c) => int.TryParse(c.GetStr(KeyStrikeCost), out int v) && v >= 0 ? v : 12;
         internal static void SetStrikeCost(Chara c, int v) => c.SetStr(KeyStrikeCost, v == 12 ? null : v.ToString());
+        // Psi-Blast / Psi-Flare fixed mana cost, defaults 15 / 30.
+        internal static int DefaultBlastCost(int id) => id == PsionData.PsiFlare ? 30 : 15;
+        static string KeyBlastCost(int id) => "psion_blast_cost_" + id;
+        internal static int BlastCost(Chara c, int id) => int.TryParse(c.GetStr(KeyBlastCost(id)), out int v) && v >= 0 ? v : DefaultBlastCost(id);
+        internal static void SetBlastCost(Chara c, int id, int v) => c.SetStr(KeyBlastCost(id), v == DefaultBlastCost(id) ? null : v.ToString());
+        // Powers whose XP always comes from their natural cost (Psi-Hurl from Telekinesis's).
+        internal static bool NaturalXp(int id) => id == PsionData.Telekinesis || id == PsionData.PsiHurl || id == PsionData.PsiStrike || id == PsionData.PsiBlast || id == PsionData.PsiFlare;
         // Ranged / keep-away enemies (archers, casters, performers that hang back): AutoCombat pulls them in (default on),
         // and optionally never hurls them away again (default off).
         const string KeyPullRangedOff = "psion_pull_ranged_off", KeyKeepClose = "psion_keep_close";
@@ -236,7 +249,7 @@ namespace PsionClass
     {
         static void Postfix(ElementContainer __instance, Chara c, Element e, int costMod, ref int __result)
         {
-            if (PsionCombat.RawTkCost || e == null || (e.id != PsionData.Telekinesis && e.id != PsionData.PsiHurl && e.id != PsionData.PsiStrike) || c == null || !c.HasElement(PsionData.FeatPsion)) return;
+            if (PsionCombat.RawTkCost || e == null || !PsionCombat.NaturalXp(e.id) || c == null || !c.HasElement(PsionData.FeatPsion)) return;
             PsionCombat.RawTkCost = true;
             try
             {
@@ -259,7 +272,7 @@ namespace PsionClass
             try
             {
                 var c = __instance;
-                if (!__result || a == null || (a.id != PsionData.Telekinesis && a.id != PsionData.PsiHurl && a.id != PsionData.PsiStrike) || !PsionData.IsPsion(c) || a.source.lvFactor <= 0) return;
+                if (!__result || a == null || !PsionCombat.NaturalXp(a.id) || !PsionData.IsPsion(c) || a.source.lvFactor <= 0) return;
                 if (a.GetCost(c).cost > 0) return; // paid: the game already granted the XP
                 var tk = a.id == PsionData.PsiHurl ? c.elements.GetElement(PsionData.Telekinesis) as Act : a;
                 if (tk == null) return;
@@ -293,7 +306,7 @@ namespace PsionClass
         static void Postfix(ActTelekinesis __instance, ref bool __result)
         {
             var cc = Act.CC; var tc = Act.TC;
-            if (cc == null || !cc.IsPC || !PsionData.IsPsion(cc) || !(cc.ai is GoalCombat) || tc == null) return;
+            if (cc == null || !cc.IsPC || !PsionData.IsPsion(cc) || PsionCombat.InCombat(cc) == null || tc == null) return;
             // Auto-combat only aims Telekinesis at its combat target (usually the foe in your face). With pulling on, aim
             // it at a ranged foe instead: the combat target if it is one, else the farthest one Telekinesis can reach.
             // Act.Perform re-runs CanPerform and keeps the target set here.

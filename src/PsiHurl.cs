@@ -47,7 +47,7 @@ public class ActPsiHurl : Spell
     {
         var cc = Act.CC;
         if (cc == null) return false;
-        if (cc.IsPC && !(cc.ai is GoalCombat))
+        if (cc.IsPC && PsionCombat.InCombat(cc) == null)
         {
             var t = EClass.scene.mouseTarget.card;
             var mp = EClass.scene.mouseTarget.pos;
@@ -67,7 +67,7 @@ public class ActPsiHurl : Spell
     {
         var cc = Act.CC; var tc = Act.TC;
         if (cc == null || tc == null) return false;
-        if (cc.IsPC && !(cc.ai is GoalCombat))
+        if (cc.IsPC && PsionCombat.InCombat(cc) == null)
         {
             AM_PsiHurl.Begin(cc, tc, cc.IsPC ? GetCost(cc).cost : 0);
             return true;
@@ -435,15 +435,25 @@ namespace PsionClass
     [HarmonyPatch(typeof(ElementContainer), nameof(ElementContainer.ModExp))]
     static class PsiHurlShared
     {
-        static void Prefix(ref int ele) { if (ele == PsionData.PsiHurl) ele = PsionData.Telekinesis; }
-        static void Postfix(ElementContainer __instance, int ele) { if (ele == PsionData.Telekinesis) Sync(__instance); }
-        internal static void Sync(ElementContainer ec)
+        // Likewise Psi-Flare shares Psi-Blast's (the same blast, only wider).
+        static void Prefix(ref int ele)
+        {
+            if (ele == PsionData.PsiHurl) ele = PsionData.Telekinesis;
+            else if (ele == PsionData.PsiFlare) ele = PsionData.PsiBlast;
+        }
+        static void Postfix(ElementContainer __instance, int ele)
+        {
+            if (ele == PsionData.Telekinesis) Sync(__instance);
+            else if (ele == PsionData.PsiBlast) Sync(__instance, PsionData.PsiFlare, PsionData.PsiBlast);
+        }
+        internal static void Sync(ElementContainer ec) => Sync(ec, PsionData.PsiHurl, PsionData.Telekinesis);
+        internal static void Sync(ElementContainer ec, int follower, int leader)
         {
             try
             {
-                var hurl = ec.GetElement(PsionData.PsiHurl); var tk = ec.GetElement(PsionData.Telekinesis);
-                if (hurl == null || tk == null) return;
-                hurl.vBase = tk.vBase; hurl.vExp = tk.vExp; hurl.vPotential = 0;
+                var f = ec.GetElement(follower); var l = ec.GetElement(leader);
+                if (f == null || l == null) return;
+                f.vBase = l.vBase; f.vExp = l.vExp; f.vPotential = 0;
             }
             catch (Exception e) { Plugin.Report(e); }
         }

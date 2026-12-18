@@ -50,6 +50,24 @@ def strike():
     d.polygon([(2, 9), (6, 5), (7, 10)], fill=CYAN)                           # return marker
     return im
 
-for name, f in (("psishield.png", shield), ("psiteleport.png", teleport), ("psihurl.png", hurl), ("psistrike.png", strike)):
+def burst(mega):
+    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(im); glow(d, 16, 16)
+    n, r1, r2 = (12, 15, 7) if mega else (8, 13, 6)                          # starburst points
+    pts = []
+    for i in range(n * 2):
+        a = i * math.pi / n - math.pi / 2
+        r = r1 if i % 2 == 0 else r2
+        pts.append((16 + r * math.cos(a), 16 + r * math.sin(a)))
+    d.polygon(pts, fill=VIO, outline=VIO_D)
+    d.ellipse((10, 10, 22, 22), fill=VIO_L)                                   # hot core
+    for r in ((5, 9) if mega else (5,)):                                      # mind ripples
+        d.ellipse((16 - r, 16 - r, 16 + r, 16 + r), outline=CYAN)
+    d.ellipse((14, 14, 18, 18), fill=INK); d.point((15, 15), fill=(255, 255, 255, 255))
+    for x, y in ((4, 26), (27, 25), (25, 4)) if mega else ((5, 25), (26, 5)):  # flung rubble
+        d.rectangle((x, y, x + 2, y + 2), fill=VIO_D)
+    return im
+
+for name, f in (("psishield.png", shield), ("psiteleport.png", teleport), ("psihurl.png", hurl), ("psistrike.png", strike),
+                ("psiblast.png", lambda: burst(False)), ("psiflare.png", lambda: burst(True))):
     im = f(); im.save(os.path.join(OUT, name)); im.resize((128, 128), Image.NEAREST).save(os.path.join(OUT, name.replace(".png", "-preview-4x.png")))
 print("ok")

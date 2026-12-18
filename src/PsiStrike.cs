@@ -15,14 +15,14 @@ public class ActPsiStrike : Spell
         var cc = Act.CC;
         if (cc == null) return false;
         if (cc.ai is AI_PsiPractice practice) Act.TC = practice.target; // training dummy loop
-        else if (cc.IsPC && !(cc.ai is GoalCombat)) Act.TC = EClass.scene.mouseTarget.card;
+        else if (cc.IsPC && PsionCombat.InCombat(cc) == null) Act.TC = EClass.scene.mouseTarget.card;
         var tc = Act.TC;
         if (tc == null || tc == cc) return false;
         bool dummy = !tc.isChara && tc.trait is TraitTrainingDummy && tc.ExistsOnMap; // practice like a melee swing
         if (!dummy && (!tc.isChara || !tc.IsAliveInCurrentZone)) return false;
         int d = cc.Dist(tc);
         if (d > Range || !cc.CanSeeLos(tc)) return false;
-        if (!cc.IsPC || cc.ai is GoalCombat)
+        if (!cc.IsPC || PsionCombat.InCombat(cc) != null)
         {
             if (d <= cc.body.GetMeleeDistance()) return false; // in reach: AutoCombat swings normally
         }

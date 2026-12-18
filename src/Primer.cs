@@ -77,6 +77,16 @@ namespace PsionClass
                     "* ランク2(サイクラフト" + tkcLv[1] + "): 自分を投げた時の衝突ダメージは一切なし。他者に投げられた時は20%減。",
                     "* 等级2(灵能术" + tkcLv[1] + "): 自我投掷完全不受碰撞伤害;被他人投掷时减少20%。");
             int sc = live ? PsionCombat.StrikeCost(pc) : 12;
+            var blastEl = live ? pc.elements.GetElement(PsionData.PsiBlast) : null;
+            d["{PSION_BLAST_HARD}"] = blastEl != null ? (Math.Max(1, blastEl.Value) + 10).ToString() : UiText.Pick("not learned yet", "未習得", "尚未习得");
+            int bc = live ? PsionCombat.BlastCost(pc, PsionData.PsiBlast) : PsionCombat.DefaultBlastCost(PsionData.PsiBlast);
+            int fc = live ? PsionCombat.BlastCost(pc, PsionData.PsiFlare) : PsionCombat.DefaultBlastCost(PsionData.PsiFlare);
+            d["{PSION_BLAST_COST}"] = UiText.Pick("Psi-Blast costs a fixed " + bc + " mana, Psi-Flare " + fc + ".", "消費は固定で、サイブラスト" + bc + "マナ、サイフレア" + fc + "マナ。", "固定消耗:灵能爆破" + bc + "点魔力,灵能耀爆" + fc + "点。");
+            d["{PSION_BLAST_AEX}"] = AexBlast.Available
+                ? UiText.Pick("With AutoExplore Extended, hold either in Mining or Combined mode and AutoExplore blasts walls for you, resting when your mana runs short (Psion settings can switch this off).",
+                    "AutoExplore Extendedがあれば、採掘モードか複合モードでどちらかを持つと、AutoExploreが壁を爆破し、マナが足りなくなると休む(サイオン設定でオフにできる)。",
+                    "装有AutoExplore Extended时,在采矿或综合模式下手持其一,AutoExplore会替你爆破墙壁,魔力不足时休息(可在灵能者设置中关闭)。")
+                : "";
             d["{PSION_STRIKE_COST}"] = UiText.Pick("It costs a fixed " + sc + " mana.", "消費は固定" + sc + "マナ。", "固定消耗" + sc + "点魔力。");
             return d;
         }

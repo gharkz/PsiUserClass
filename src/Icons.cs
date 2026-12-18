@@ -14,6 +14,8 @@ namespace PsionClass
             Add(PsionData.PsiTeleport, Path.Combine(dir, "assets", "psiteleport.png"));
             Add(PsionData.PsiHurl, Path.Combine(dir, "assets", "psihurl.png"));
             Add(PsionData.PsiStrike, Path.Combine(dir, "assets", "psistrike.png"));
+            Add(PsionData.PsiBlast, Path.Combine(dir, "assets", "psiblast.png"));
+            Add(PsionData.PsiFlare, Path.Combine(dir, "assets", "psiflare.png"));
         }
         static void Add(int id, string path)
         {
@@ -32,6 +34,16 @@ namespace PsionClass
         static void Postfix(SourceElement.Row __instance, ref Sprite __result)
         {
             if (Icons.ById.TryGetValue(__instance.id, out var s)) __result = s;
+        }
+    }
+
+    // Our icons carry their own colours: skip the element tint (Psi-Blast / Psi-Flare are Impact spells).
+    [HarmonyPatch(typeof(SourceElement.Row), nameof(SourceElement.Row.SetImage))]
+    static class AbilityIconNoTint
+    {
+        static void Postfix(SourceElement.Row __instance, UnityEngine.UI.Image image)
+        {
+            if (image != null && Icons.ById.ContainsKey(__instance.id)) image.color = Color.white;
         }
     }
 

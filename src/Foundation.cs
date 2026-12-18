@@ -29,6 +29,13 @@ namespace PsionClass
                 }
                 if (e is Spell) e.vPotential = 0; // innate now: drop leftover stock
                 if (id == PsionData.PsiHurl) PsiHurlShared.Sync(c.elements); // shares Telekinesis's level
+                if (id == PsionData.PsiFlare)
+                {
+                    // The level lives on Psi-Blast, even when that power is off.
+                    if (c.elements.GetElement(PsionData.PsiBlast) == null)
+                        c.elements.GetOrCreateElement(PsionData.PsiBlast).vBase = Math.Max(1, e.vBase);
+                    PsiHurlShared.Sync(c.elements, PsionData.PsiFlare, PsionData.PsiBlast);
+                }
                 if (c.IsPC) c.Say("learnSkill", c, e.Name);
             }
             PsiEdge.Refresh(c);
@@ -79,7 +86,8 @@ namespace PsionClass
         const string KeyAutoOff = "psion_auto_off";
         static HashSet<int> AutoOff(Chara c) =>
             new HashSet<int>((c?.GetStr(KeyAutoOff) ?? "").Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(int.Parse));
-        internal static bool AutoOn(Chara c, int id) => !AutoOff(c).Contains(id);
+        static bool DefaultAuto(int id) => id != PsionData.PsiBlast && id != PsionData.PsiFlare; // terrain breakers: opt in
+        internal static bool AutoOn(Chara c, int id) => DefaultAuto(id) != AutoOff(c).Contains(id); // the set flips the default
         internal static void ToggleAuto(Chara c, int id)
         {
             var d = AutoOff(c);

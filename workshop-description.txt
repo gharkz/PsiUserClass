@@ -1,19 +1,20 @@
 [quote]
-This mod is in beta and under active testing. Expect bugs, and please report any you find. Testers welcome!
+This mod is in beta and under active testing. Expect bugs, and please report any you find.
 
 Adds a PSI user class, the Psion: a mystic who draws power from the mind, not magic. Fair warning: it's strong (no spell stock needed) and built for fun more than balance.
 
 How to use
-1. Create a character and pick Psion as your class (any race).
+1. Create a character and pick Psion as your class.
 2. Read The Psion's Primer in your starting inventory. It explains everything.
 3. Tune it any time: Character sheet > Strategy > Psion settings.
 
 What you get
-- Psicraft skill: powers awaken as it grows (Telekinesis, Psi-Hurl, Psi-Strike, Mind and Impact spells, Psi-Shield, Psi-Teleport).
+- Psicraft skill: powers awaken as it grows (Telekinesis, Psi-Hurl, Psi-Strike, Psi-Blast, Psi-Flare, Mind and Impact spells, Psi-Shield, Psi-Teleport).
 - Powers are innate: mana only, no spell stock.
 - Stronger, cheaper Telekinesis, with smarter AutoCombat use.
 - Psi-Hurl: fling any object or creature you can see, yourself included, along a line you aim. AutoCombat throws things (even enemies) into enemies.
 - Psi-Strike: your normal melee attack on a distant target, like a thrown blade called back.
+- Blast mining, with dual optional dependencies [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3365829584]Yuof's AutoExplore[/url] and [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842218923]AutoExplore Extended[/url]: hold either power in Mining mode and AutoExplore blasts walls for you.
 - Telekinetic Control feat: steady your own landings, and your allies'.
 - Impact powers are physical: armor (PV) and PDR apply, not EDR.
 - Psionic Edge trait: small bonus to harvesting and crafting.
@@ -26,31 +27,32 @@ Settings
 - AutoCombat bonus per power, on top of any strategy.
 - Class name: call it whatever you like.
 
-Too strong for your taste? Tune it down in the settings. Balance it your way.
-
 Inspired by ADOM's Mindcrafter. English, Japanese and Simplified Chinese. Japanese and Simplified Chinese translations: Claude (AI).
 
 Disclosure: I used Claude (AI) as a coding and translation assistant while building this mod. The Workshop preview image and the custom ability icons were also made with Claude's help. The design, testing and final decisions are my own.
 
 Source: https://github.com/gharkz/PsiUserClass
+
+Found a problem? System menu > Mod > Bug reports > PSI User Class: copy the report and post it at https://github.com/gharkz/elin-mods-support/issues
 [/quote]
 
 [quote]
-このModはベータ版で、現在テスト中です。不具合が予想されます。見つけた場合はぜひ報告してください。テスター歓迎！
+このModはベータ版で、現在テスト中です。不具合が予想されます。見つけた場合はぜひ報告してください。
 
 サイ能力者のクラス「サイオン」を追加: 魔力ではなく精神から力を引き出す神秘家。注意: ストック不要のため強力です。バランスより楽しさ重視。
 
 使い方
-1. キャラクター作成でクラスにサイオンを選ぶ(種族自由)。
+1. キャラクター作成でクラスにサイオンを選ぶ。
 2. 所持品の「サイオン入門」を読む。全て解説しています。
 3. いつでも調整可能: キャラクター画面 > 作戦 > サイオン設定。
 
 特徴
-- サイクラフト: 成長と共に能力が目覚める(テレキネシス、サイハール、サイストライク、狂気・衝撃の呪文、サイシールド、サイテレポート)。
+- サイクラフト: 成長と共に能力が目覚める(テレキネシス、サイハール、サイストライク、サイブラスト、サイフレア、狂気・衝撃の呪文、サイシールド、サイテレポート)。
 - 能力は生得: マナのみ消費、ストック不要。
 - より強く安いテレキネシスと、賢い自動戦闘での使用。
 - サイハール: 見える物や生き物(自分も)を狙った方向へ投げ飛ばす。自動戦闘は物や敵を敵へ投げつける。
 - サイストライク: 通常の近接攻撃を離れた対象へ。投げて呼び戻す刃のように。
+- 爆破採掘(任意の依存Mod2つ: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3365829584]YuofさんのAutoExplore[/url]と[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842218923]AutoExplore Extended[/url]): 採掘モードで持つとAutoExploreが壁を爆破。
 - 特技「念動制御」: 自分や味方の着地を整える。
 - 衝撃の能力は物理扱い: PVと物理ダメージ軽減が適用され、属性ダメージ軽減は無効。
 - サイオニック・エッジ(特性): 採取と製作に小さなボーナス。
@@ -63,31 +65,32 @@ Source: https://github.com/gharkz/PsiUserClass
 - 能力ごとの自動戦闘ボーナス(どの作戦にも上乗せ)。
 - クラス名: 好きな名前に変更可能。
 
-強すぎると感じたら設定で調整を。バランスはお好みで。
-
 ADOMのマインドクラフターに着想。英語・日本語・簡体字中国語対応。日本語・簡体字中国語の翻訳: Claude(AI翻訳)。
 
 開示: このModの制作では、コーディングと翻訳の補助にClaude(AI)を使用しました。ワークショップのプレビュー画像と独自の能力アイコンもClaudeの補助で作成しました。設計・テスト・最終判断は私自身が行いました。
 
 ソースコード: https://github.com/gharkz/PsiUserClass
+
+不具合の報告: システムメニュー > Mod > Bug reports > PSI User Class でレポートをコピーし、https://github.com/gharkz/elin-mods-support/issues に投稿してください。
 [/quote]
 
 [quote]
-本模组处于测试阶段,正在积极测试中。可能存在错误,发现问题欢迎反馈。欢迎参与测试!
+本模组处于测试阶段,正在积极测试中。可能存在错误,发现问题欢迎反馈。
 
 新增灵能使用者职业「灵能者」: 力量源自精神而非魔力的秘术师。提醒: 无需储备使其相当强,重在好玩而非平衡。
 
 使用方法
-1. 创建角色时选择灵能者职业(任何种族)。
+1. 创建角色时选择灵能者职业。
 2. 阅读开局物品中的《灵能者入门》,其中讲解了全部内容。
 3. 随时调整: 角色界面 > 战术 > 灵能者设置。
 
 内容
-- 灵能术: 随成长觉醒能力(念动术、灵能投掷、灵能打击、精神与冲击法术、灵能护盾、灵能传送)。
+- 灵能术: 随成长觉醒能力(念动术、灵能投掷、灵能打击、灵能爆破、灵能耀爆、精神与冲击法术、灵能护盾、灵能传送)。
 - 能力与生俱来: 只消耗魔力,无需储备。
 - 更强更省的念动术,以及更聪明的自动战斗使用方式。
 - 灵能投掷: 将看得见的任何物体或生物(包括自己)沿瞄准方向抛出。自动战斗会把物品甚至敌人砸向敌人。
 - 灵能打击: 对远处目标发动普通近战攻击,如掷出又召回的刀刃。
+- 爆破采矿(两个可选依存: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3365829584]Yuof的AutoExplore[/url]与[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3842218923]AutoExplore Extended[/url]): 在采矿模式下手持其一,AutoExplore会替你爆破墙壁。
 - 专长「念动控制」: 稳住自己与友方的落地。
 - 冲击能力视为物理: 适用PV与物理伤害减免,不受元素伤害减免影响。
 - 灵能锋刃(特性): 采集与制作的小幅加成。
@@ -100,11 +103,11 @@ ADOMのマインドクラフターに着想。英語・日本語・簡体字中�
 - 每个能力的自动战斗加成(叠加于任何战术)。
 - 职业名称: 可改为任意名字。
 
-觉得太强?在设置中调整即可。平衡由你决定。
-
 灵感来自ADOM的Mindcrafter。支持英语、日语、简体中文。日语和简体中文译文: Claude(AI翻译)。
 
 说明: 制作本模组时,我使用了Claude(AI)作为编程与翻译助手。创意工坊预览图以及自制的能力图标也是在Claude的协助下制作的。设计、测试与最终决定均由我本人完成。
 
 源代码: https://github.com/gharkz/PsiUserClass
+
+问题反馈: 系统菜单 > Mod > Bug reports > PSI User Class,复制报告后发布到 https://github.com/gharkz/elin-mods-support/issues 。
 [/quote]
